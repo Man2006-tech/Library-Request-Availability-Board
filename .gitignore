@@ -1,0 +1,9 @@
+# SQLite database file (created by database/setup.php)
+database/*.sqlite
+database/*.sqlite-*
+database/*.sqlite3
+
+# Windows shortcuts / OS files
+*.lnk
+.DS_Store
+Thumbs.db
