@@ -32,10 +32,23 @@ Live Application on Vercel: **https://library-request-availability-board.vercel.
 
 **Option 2:**
 1. Download or clone the repository.
-2. Open **`index.html`** in a modern browser (Chrome, Edge, Firefox, Safari) - double-click it.
-3. *(Optional)* serve it locally: `python3 -m http.server 8000` then open <http://localhost:8000>.
-4. *(Optional)* serve it locally: Use `npx serve` instead (needs Node.js) then open <http://localhost:3000>.
-5. *(Optional)* GitHub Pages: repository **Settings -> Pages -> Deploy from branch -> main / root**.
+2. *(Optional)* GitHub Pages: repository **Settings -> Pages -> Deploy from branch -> main / root**.
+**Option 3:**
+1. **Create and fill the database** (one time):
+
+   ```bash
+   php database/setup.php
+   ```
+
+   This builds `database/library.sqlite` from `database/schema.sql` and `database/seed.sql`. Use `php database/setup.php --reset` to delete and rebuild it. (If you skip this step the database is also created automatically on the first request.)
+2. **Start the PHP server** (keep this terminal open):
+
+   ```bash
+   php -S localhost:8000 router.php
+   ```
+
+3. **Open** <http://localhost:8000> in your browser and sign in.
+4. **Stop the server** with `Ctrl + C` in the terminal.
 
 Use the **Role** dropdown (top right) to switch between Student and Librarian. The footer button **Reset sample data** restores the original records.
 
@@ -190,15 +203,15 @@ If `php` is not recognised, install PHP (<https://www.php.net/downloads>, or XAM
 
 > Open the app through the PHP server (step 4). Double-clicking `index.html`, `python -m http.server`, `npx serve` and the Vercel link from Assignment 1 cannot run PHP, so the app will show "The PHP API was not found" or "Cannot reach the server". Use another port if 8000 is busy, for example `php -S localhost:8080 router.php`.
 
-### Demo accounts
+## User Registration
 
-| Role | Email | Password |
-|---|---|---|
-| Student | `demo.student@example.edu` | `Student@123` |
-| Student | `aisha@example.edu`, `bilal@example.edu`, `sara@example.edu` | `Student@123` |
-| Librarian | `staff@example.edu` | `Library@123` |
+New users can create their own accounts using the registration form and log in with their registered email address and password.
 
-These accounts are invented for this demonstration. Passwords are stored only as bcrypt hashes in `database/seed.sql`. To switch accounts, use the **Role** dropdown (it asks you to sign in) or **Sign out**. The footer button **Reset sample data** is available to the librarian account and reloads the seed data.
+The application supports two roles:
+
+Student: Can browse books, request books, join hold queues, and view personal requests and borrowing records.
+
+Librarian: Can manage books, process requests, and manage library operations.
 
 ### Run on Apache / XAMPP instead (optional)
 
