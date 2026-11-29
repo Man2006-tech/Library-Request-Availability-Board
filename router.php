@@ -36,7 +36,8 @@ if (str_contains($path, '..') || str_contains($path, "\0")) {
 if (preg_match('#^/(config|includes|database|tests)(/|$)#i', $path)
     || preg_match('#(^|/)\.#', $path)
     || preg_match('#\.(sqlite3?|db|sql|lnk)(-\w+)?$#i', $path)
-    || $path === '/router.php') {
+    || $path === '/router.php'
+    || $path === '/Dockerfile') {
     error_page(403, 'Forbidden', $path);
 }
 
