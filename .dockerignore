@@ -1,0 +1,15 @@
+.git
+.gitignore
+.env
+.vscode
+.idea
+tests/
+docs/
+screenshots/
+README.md
+database/*.sqlite
+database/*.sqlite-*
+database/*.sqlite3
+*.lnk
+.DS_Store
+Thumbs.db

@@ -1,0 +1,2 @@
+# Apache 2.4: this folder must never be served over the web.
+Require all denied
