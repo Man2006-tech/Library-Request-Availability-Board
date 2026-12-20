@@ -78,9 +78,16 @@ Assignment-3/
 - Sign-in throttled after 5 failures in 5 minutes. Errors never include stack traces.
 - Secrets only in `server/.env`, which is git-ignored.
 
-## How to run (Windows, VS Code, PowerShell)
+## How to run
 
-### 1. Install
+### Option 1: Live Application on Vercel
+**<https://library-request-availability-board-five.vercel.app/>**
+
+No install or build step is needed. Open the link to use the live React frontend and Express/MongoDB Atlas backend directly (you can register a new student account or sign in with the demo accounts below).
+
+### Option 2: Run locally (Windows, VS Code, PowerShell)
+
+#### 1. Install
 - **Node.js 22 LTS** from <https://nodejs.org>. Check with `node -v` (needs 22.12 or newer).
 - **MongoDB**, one of:
   - *Local:* install "MongoDB Community Server" (keep "Install as a Service" ticked). It then runs by itself at `mongodb://127.0.0.1:27017`.
@@ -88,7 +95,7 @@ Assignment-3/
 
 If PowerShell says *running scripts is disabled*, run once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
-### 2. Backend (first terminal)
+#### 2. Backend (first terminal)
 ```powershell
 cd Assignment-3\server
 npm install
@@ -110,7 +117,7 @@ npm run seed    # creates demo data (deletes existing data in this database)
 npm run dev     # "Library API running on http://localhost:5000"
 ```
 
-### 3. Frontend (second terminal)
+#### 3. Frontend (second terminal)
 ```powershell
 cd Assignment-3\client
 npm install
@@ -118,18 +125,18 @@ npm run dev
 ```
 Open **<http://localhost:5173>** (use `localhost`, not `127.0.0.1`). Stop either terminal with `Ctrl + C`.
 
-### 4. Sign in
+#### 4. Sign in
 | Account | Email |
 |---|---|
 | Student | `demo.student@example.edu` (also `aisha@`, `bilal@`, `sara@example.edu`) |
 | Librarian | `staff@example.edu` |
 
-Password for all: your `SEED_PASSWORD`.
+Password for all: your `SEED_PASSWORD` (local setup) or register a new student account on the live app.
 
-### 5. Tests
+#### 5. Tests
 `cd server` then `npm test`. Details and actual results: [docs/testing.md](docs/testing.md).
 
-### Common problems
+#### Common problems
 | Problem | Fix |
 |---|---|
 | `ECONNREFUSED 127.0.0.1:27017` | Start the "MongoDB" service (press Win+R, `services.msc`) |
