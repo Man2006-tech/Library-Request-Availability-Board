@@ -1,3 +1,0 @@
-# Apache: no directory listings; the private folders each have their own .htaccess.
-Options -Indexes
-DirectoryIndex index.html
