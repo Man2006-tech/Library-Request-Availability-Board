@@ -89,7 +89,7 @@ Library-Request-Availability-Board/
 ## How to run
 
 ### Option 1: Live Application on Vercel
-**<library-request-availability-board-seven.vercel.app/>**
+**`https://library-request-availability-board-seven.vercel.app/`**
 
 No install or build step is needed. Open the link to use the live React frontend and Express/MongoDB Atlas backend directly (you can register a new student account or sign in with the demo accounts below).
 
