@@ -207,7 +207,7 @@ Libraries: React, React Router, Vite, Express, Mongoose, bcryptjs, jsonwebtoken,
 ## Team Contribution and Work Distribution
 The project was developed through an equal division of responsibilities between two team members. Each member contributed approximately 50% of the overall development work, covering both frontend and backend implementation.
 
-### Muhammad Abdullah Nadeem | CMS ID: 504853 | Github: [Man2006-tech](https://github.com/Man2006-tech) | CMS ID: 504853 | Github: <Man2006-tech>
+### Muhammad Abdullah Nadeem | CMS ID: 504853 | Github: [Man2006-tech](https://github.com/Man2006-tech)
 **Frontend Responsibilities:**
 - Login and registration pages.
 - Student dashboard.
@@ -224,7 +224,7 @@ The project was developed through an equal division of responsibilities between 
 - User-related MongoDB models.
 - Authentication middleware.
 
-### Muhammad Abdullah Khalid | CMS ID: 509741 | Github: [abdullahkhalid1a2b3c-wq](https://github.com/abdullahkhalid1a2b3c-wq) | CMS ID: 509741 | Github: <abdullahkhalid1a2b3c-wq>
+### Muhammad Abdullah Khalid | CMS ID: 509741 | Github: [abdullahkhalid1a2b3c-wq](https://github.com/abdullahkhalid1a2b3c-wq)
 **Frontend Responsibilities:**
 - Librarian dashboard.
 - Book management interface.
