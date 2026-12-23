@@ -25,8 +25,8 @@ api.get('/auth/me', requireAuth, auth.me);
 api.get('/profile/me', requireAuth, profile.get);
 api.put('/profile/me', asStudent, profile.update);
 api.get('/profile/me/photo', requireAuth, profile.getPhoto);
-api.post('/profile/me/photo', asStudent, photoUpload, profile.savePhoto);
-api.delete('/profile/me/photo', asStudent, profile.removePhoto);
+api.post('/profile/me/photo', requireAuth, photoUpload, profile.savePhoto);
+api.delete('/profile/me/photo', requireAuth, profile.removePhoto);
 
 // catalogue
 api.get('/books', requireAuth, books.list);

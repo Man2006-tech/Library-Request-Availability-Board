@@ -7,12 +7,13 @@ import SearchBar from './SearchBar.jsx';
 import NotificationPanel from './NotificationPanel.jsx';
 
 export default function Topbar({ onMenu, notifications, onNotificationsChange }) {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [query, setQuery] = useState('');
   const [showAlerts, setShowAlerts] = useState(false);
-  useEffect(() => setShowAlerts(false), [pathname]);
+  const [showUserMenu, setShowUserMenu] = useState(false);
+  useEffect(() => { setShowAlerts(false); setShowUserMenu(false); }, [pathname]);
   const student = user.role === 'student';
 
   const search = (e) => {
@@ -30,7 +31,7 @@ export default function Topbar({ onMenu, notifications, onNotificationsChange })
       <div className="top-actions">
         {student && (
           <div className="dropdown">
-            <button type="button" className="icon-btn" aria-expanded={showAlerts} onClick={() => setShowAlerts(!showAlerts)}
+            <button type="button" className="icon-btn" aria-expanded={showAlerts} onClick={() => { setShowAlerts(!showAlerts); setShowUserMenu(false); }}
               aria-label={`Notifications, ${notifications?.unread || 0} unread`}>
               <Icon name="bell" />
               {notifications?.unread > 0 && <span className="dot-count">{notifications.unread}</span>}
@@ -43,10 +44,25 @@ export default function Topbar({ onMenu, notifications, onNotificationsChange })
             )}
           </div>
         )}
-        <Link className="user-chip" to={student ? '/profile' : '/librarian'}>
-          <Avatar user={user} size={36} />
-          <span><strong>{user.name}</strong><small>{student ? user.studentId : 'Librarian'}</small></span>
-        </Link>
+        <div className="dropdown">
+          <button type="button" className="user-chip user-menu-btn" aria-expanded={showUserMenu} onClick={() => { setShowUserMenu(!showUserMenu); setShowAlerts(false); }} aria-label="Account menu">
+            <Avatar user={user} size={36} />
+            <span><strong>{user.name}</strong><small>{student ? user.studentId : 'Librarian'}</small></span>
+            <span className="user-caret" aria-hidden="true">▾</span>
+          </button>
+          {showUserMenu && (
+            <div className="dropdown-menu user-dropdown">
+              <Link className="user-dropdown-item" to={student ? '/profile' : '/librarian'} onClick={() => setShowUserMenu(false)}>
+                <Icon name="user" size={16} />
+                <span>{student ? 'My Profile' : 'Dashboard'}</span>
+              </Link>
+              <button type="button" className="user-dropdown-item user-dropdown-signout" onClick={logout}>
+                <Icon name="logout" size={16} />
+                <span>Sign out</span>
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useAuth, homeFor } from '../context/AuthContext.jsx';
 import FormInput from '../components/FormInput.jsx';
+import Icon from '../components/Icon.jsx';
 
 export default function Login() {
   const { user, login } = useAuth();
@@ -30,8 +31,27 @@ export default function Login() {
         <h1>Sign in</h1>
         {message && <p className="empty-inline state-error" role="alert">{message}</p>}
         <FormInput id="email" label="Email" type="email" autoComplete="username" required value={form.email} onChange={set} error={errors.email} />
-        <FormInput id="password" label="Password" type={show ? 'text' : 'password'} autoComplete="current-password" required value={form.password} onChange={set} error={errors.password} />
-        <p><button type="button" className="link-btn" onClick={() => setShow(!show)}>{show ? 'Hide password' : 'Show password'}</button></p>
+        <FormInput
+          id="password"
+          label="Password"
+          type={show ? 'text' : 'password'}
+          autoComplete="current-password"
+          required
+          value={form.password}
+          onChange={set}
+          error={errors.password}
+          endAdornment={
+            <button
+              type="button"
+              className="password-toggle"
+              onClick={() => setShow((v) => !v)}
+              aria-label={show ? 'Hide password' : 'Show password'}
+              aria-pressed={show}
+            >
+              <Icon name={show ? 'eyeOff' : 'eye'} size={18} />
+            </button>
+          }
+        />
         <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
         <p className="small">New student? <Link to="/register">Create an account</Link></p>
         {import.meta.env.DEV && <p className="hint">Demo accounts after seeding: demo.student@example.edu or staff@example.edu, with your SEED_PASSWORD.</p>}

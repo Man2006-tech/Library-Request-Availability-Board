@@ -14,9 +14,12 @@ export function validateRegister(body) {
   const name = v.text('name', 'Name', { min: 3, max: 50 });
   const studentId = studentIdField(v);
   const email = v.email();
+  if (!v.errors.email && !email.endsWith('@seecs.edu.pk')) {
+    v.errors.email = 'Only @seecs.edu.pk email addresses are allowed for registration.';
+  }
   const password = typeof v.source.password === 'string' ? v.source.password : '';
   if (!password) v.errors.password = 'Password is required.';
-  else if (password.length < 8) v.errors.password = 'Password must be at least 8 characters.';
+  else if (password.length < 6) v.errors.password = 'Password must be at least 6 characters.';
   else if (Buffer.byteLength(password) > 72) v.errors.password = 'Password is too long (72 bytes at most).';
   if (v.source.confirmPassword !== password) v.errors.confirmPassword = 'Passwords do not match.';
   v.done();

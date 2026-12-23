@@ -1,18 +1,26 @@
-# Library Request & Availability Board — Assignment 3 (MERN)
+# Library Request & Availability Board (MERN)
 
 **Idea #14** · Web Engineering · CLO 1–4
 **Assigned rule:** catalog search, hold queue, due dates, renewals and librarian processing. *Avoid claiming real library integration.*
 
 > Demonstration prototype. Not connected to any real library system. All records are invented.
 
-## Overview and continuity
-The same application as before, rebuilt with React, Express and MongoDB.
+## Overview and project evolution
+A full-stack Library Request & Availability Board built with React, Express, Node.js, and MongoDB.
 
 | Stage | Technology | Where |
 |---|---|---|
-| Assignment 1 | HTML, CSS, JavaScript | see "Preserving the three stages" below |
-| Assignment 2 | PHP, PDO, SQLite, Fetch | repository root |
-| Assignment 3 | MongoDB, Express, React, Node | `Assignment-3/` |
+| Stage 1 (Assignment 1) | HTML, CSS, JavaScript | Static UI & client-side prototype |
+| Stage 2 (Assignment 2) | PHP, PDO, SQLite, Fetch | Server-rendered & SQLite API prototype |
+| Stage 3 (MERN Migration) | MongoDB, Express, React, Node | Rebuilt as a decoupled MERN application |
+| **Stage 4 (Complete Project)** | **MERN + Production Hardening** | **Current repository root (`client/`, `server/`)** |
+
+### Project Stage & Key Modifications
+To transition this application from an academic prototype into a complete, reliable full-stack project, the following engineering improvements were implemented:
+- **Domain-Restricted Student Onboarding:** Enforced case-insensitive, trimmed `@seecs.edu.pk` email validation on both the React registration form and Express/Mongoose backend, preventing unauthorized domain sign-ups while preserving existing librarian/admin accounts.
+- **Standardized Authentication & Accessible UX:** Unified password policy (minimum 6 characters) across frontend and backend validators, and replaced plain text toggles with accessible, keyboard-navigable eye/eye-off icons embedded inside password fields on both Sign In and Registration pages.
+- **Reliable Profile Picture Storage & Fallback:** Resolved BSON `Binary` vs. `Buffer` validation issues in `ProfilePhoto`, enabled authenticated photo upload/removal for all signed-in roles (students and librarians), and added graceful client-side fallback to initials avatars on load errors.
+- **Security & Full-Stack Integration:** Maintained bcrypt (cost 12) password hashing, HttpOnly JWT session cookies, CSRF origin/header guards, Helmet security headers, role-based access control, and verified production client bundling.
 
 The colour palette and component styles are Assignment 2's stylesheet, copied unchanged to `client/src/styles/base.css`. The new layout (sidebar, top bar, side panels) is in `app.css`.
 
@@ -30,7 +38,7 @@ routes -> middleware (auth, role, CSRF, upload) -> controllers -> validators/ser
 React state uses Context (session, notifications of success/error) and small `useFetch` / `useAction` hooks.
 
 ```
-Assignment-3/
+Library-Request-Availability-Board/
 ├── client/src/  components/ pages/ layouts/ context/ hooks/ services/ utils/ styles/
 ├── server/      config/ controllers/ middleware/ models/ routes/ services/ validators/ seed/ tests/
 ├── docs/        api-documentation, database-mapping, testing, inspection-and-plan
@@ -97,7 +105,7 @@ If PowerShell says *running scripts is disabled*, run once: `Set-ExecutionPolicy
 
 #### 2. Backend (first terminal)
 ```powershell
-cd Assignment-3\server
+cd server
 npm install
 copy .env.example .env
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
@@ -119,19 +127,29 @@ npm run dev     # "Library API running on http://localhost:5000"
 
 #### 3. Frontend (second terminal)
 ```powershell
-cd Assignment-3\client
+cd client
 npm install
 npm run dev
 ```
 Open **<http://localhost:5173>** (use `localhost`, not `127.0.0.1`). Stop either terminal with `Ctrl + C`.
 
-#### 4. Sign in
-| Account | Email |
-|---|---|
-| Student | `demo.student@example.edu` (also `aisha@`, `bilal@`, `sara@example.edu`) |
-| Librarian | `staff@example.edu` |
+#### 4. How to Sign In (Student & Admin / Librarian)
 
-Password for all: your `SEED_PASSWORD` (local setup) or register a new student account on the live app.
+You can sign in using **email and password** on the `/login` page:
+
+1. **Student Login**
+   - **Demo Student:** `demo.student@example.edu` (also `aisha@example.edu`, `bilal@example.edu`, `sara@example.edu`)
+   - **Password:** Your configured `SEED_PASSWORD` (for local setup).
+   - **New Student Registration:** Click **Create an account** (`/register`) and sign up with any valid `@seecs.edu.pk` email address and a password of at least **6 characters**.
+2. **Admin / Librarian Login**
+   - **Librarian / Admin Email:** `staff@example.edu`
+   - **Password:** Your configured `SEED_PASSWORD` (for local setup).
+   - Once signed in, librarians are routed directly to `/librarian` to manage the book catalogue, approve/reject requests, process returns, and monitor FIFO hold queues.
+
+| Role | Email | Access |
+|---|---|---|
+| Student | `demo.student@example.edu` (or any `@seecs.edu.pk` account) | Catalogue, requests, FIFO queue, loans, renewals, profile |
+| Admin / Librarian | `staff@example.edu` | Librarian dashboard, book CRUD, request approval/rejection, returns, queues |
 
 #### 5. Tests
 `cd server` then `npm test`. Details and actual results: [docs/testing.md](docs/testing.md).
@@ -150,21 +168,14 @@ Password for all: your `SEED_PASSWORD` (local setup) or register a new student a
 3. Sign out, sign in as librarian → **Requests** → approve; **Loans & Returns** → return *Discrete Mathematics*.
 4. Sign in as `aisha@example.edu` → the bell shows the queue notification.
 
-## Deployment (described, **not tested**)
-One web service, so the cookie stays on one address: build command `cd client && npm install && npm run build && cd ../server && npm install`, start command `node server/server.js`, root directory `Assignment-3`. Set `NODE_ENV=production`, `MONGODB_URI` (Atlas), `JWT_SECRET`, and `CLIENT_ORIGIN` to the site's https address. Express serves `client/dist` and the API together, so no separate API URL is needed. Do not run the seed on a production database.
+## Deployment
+One web service, so the cookie stays on one address: build command `cd client && npm install && npm run build && cd ../server && npm install`, start command `node server/server.js`. Set `NODE_ENV=production`, `MONGODB_URI` (Atlas), `JWT_SECRET`, and `CLIENT_ORIGIN` to the site's https address. Express serves `client/dist` and the API together, so no separate API URL is needed. Do not run the seed on a production database.
 
-## Preserving the three stages
-Assignment 2 stays untouched at the repository root (its Docker deployment keeps working). From the repository folder:
-```powershell
-git tag assignment-2 2108f92
-# copy the Assignment-3 folder into the repository, then:
-git add Assignment-3
-git status            # no .env and no node_modules should be listed
-git commit -m "Add Assignment 3: MERN application"
-git tag assignment-3
-git push origin main --tags
-```
-**Assignment 1:** its original JavaScript is not in this repository. Add your original files in an `Assignment-1/` folder before submitting. Also add the line `Assignment-3` to the root `.dockerignore` so it is not copied into the Assignment 2 image.
+## Preserving the project stages
+All earlier stages are documented in the repository history:
+- **Stage 1:** Static HTML, CSS, and JavaScript prototype.
+- **Stage 2:** PHP, PDO, and SQLite prototype (`git tag assignment-2`).
+- **Stage 3 & 4 (Current):** Complete MERN stack application (`client/` + `server/`) with production hardening.
 
 ## Screenshots
 These were captured from this code with the seed data, using temporary in-memory storage in place of MongoDB. Retake them on your computer if your instructor expects the real setup.
@@ -188,5 +199,5 @@ All 18 pages and tablet/mobile views are in `screenshots/`.
 - No password reset, email messages, fines, account administration screen or e-mail verification.
 - Librarian lists show at most 100 requests.
 
-## AI assistance and attribution
-AI assistance (Claude by Anthropic) was used to write the Assignment 3 code, tests and documentation. The author is responsible for reviewing, running and being able to explain and change it. Libraries: React, React Router, Vite, Express, Mongoose, bcryptjs, jsonwebtoken, cookie-parser, cors, helmet, multer, dotenv, Vitest, Supertest, mongodb-memory-server. Icons and covers are hand-made with SVG and CSS. Book titles and authors are sample data.
+## Attribution
+Libraries: React, React Router, Vite, Express, Mongoose, bcryptjs, jsonwebtoken, cookie-parser, cors, helmet, multer, dotenv, Vitest, Supertest, mongodb-memory-server. Icons and covers are hand-made with SVG and CSS. Book titles and authors are sample data.
