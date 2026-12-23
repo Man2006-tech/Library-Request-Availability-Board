@@ -202,3 +202,42 @@ All 18 pages and tablet/mobile views are in `screenshots/`.
 
 ## Attribution
 Libraries: React, React Router, Vite, Express, Mongoose, bcryptjs, jsonwebtoken, cookie-parser, cors, helmet, multer, dotenv, Vitest, Supertest, mongodb-memory-server. Icons and covers are hand-made with SVG and CSS. Book titles and authors are sample data.
+
+
+## Team Contribution and Work Distribution
+The project was developed through an equal division of responsibilities between two team members. Each member contributed approximately 50% of the overall development work, covering both frontend and backend implementation.
+
+### Muhammad Abdullah Nadeem | CMS ID: 504853 | Github: <Man2006-tech>
+**Frontend Responsibilities:**
+- Login and registration pages.
+- Student dashboard.
+- Book catalogue and search interface.
+- Book details and availability display.
+- Book request and hold queue interface.
+- Responsive CSS and React components.
+- Frontend state management.
+
+**Backend Responsibilities:**
+- Authentication and registration APIs.
+- Login and password hashing.
+- User profile APIs.
+- User-related MongoDB models.
+- Authentication middleware.
+
+### Muhammad Abdullah Khalid | CMS ID: 509741 | Github: <abdullahkhalid1a2b3c-wq>
+**Frontend Responsibilities:**
+- Librarian dashboard.
+- Book management interface.
+- Add, edit and delete book forms.
+- Request management interface.
+- Request approval and rejection interface.
+- Borrowing and renewal interface.
+- Responsive CSS.
+
+**Backend Responsibilities:**
+- Book CRUD APIs.
+- Book search and filtering APIs.
+- Request and FIFO queue APIs.
+- Borrowing and renewal APIs.
+- MongoDB book and request models.
+- Librarian authorization.
