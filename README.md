@@ -3,7 +3,8 @@
 **Idea #14** · Web Engineering · CLO 1–4
 **Assigned rule:** catalog search, hold queue, due dates, renewals and librarian processing. *Avoid claiming real library integration.*
 
-> Demonstration prototype. Not connected to any real library system. All records are invented.
+Live Application on Vercel
+**<https://library-request-availability-board-seven.vercel.app/>**
 
 ## Overview and project evolution
 A full-stack Library Request & Availability Board built with React, Express, Node.js, and MongoDB.
