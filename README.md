@@ -89,7 +89,7 @@ Library-Request-Availability-Board/
 ## How to run
 
 ### Option 1: Live Application on Vercel
-**<https://library-request-availability-board-five.vercel.app/>**
+**<library-request-availability-board-seven.vercel.app/>**
 
 No install or build step is needed. Open the link to use the live React frontend and Express/MongoDB Atlas backend directly (you can register a new student account or sign in with the demo accounts below).
 
@@ -138,7 +138,7 @@ Open **<http://localhost:5173>** (use `localhost`, not `127.0.0.1`). Stop either
 You can sign in using **email and password** on the `/login` page:
 
 1. **Student Login**
-   - **Demo Student:** `demo.student@example.edu` (also `aisha@example.edu`, `bilal@example.edu`, `sara@example.edu`)
+   - **Demo Student:** `demo.student@seecs.edu.pk` (also `aisha@seecs.edu.pk`, `bilal@seecs.edu.pk`, `sara@seecs.edu.pk`)
    - **Password:** Your configured `SEED_PASSWORD` (for local setup).
    - **New Student Registration:** Click **Create an account** (`/register`) and sign up with any valid `@seecs.edu.pk` email address and a password of at least **6 characters**.
 2. **Admin / Librarian Login**
@@ -148,7 +148,7 @@ You can sign in using **email and password** on the `/login` page:
 
 | Role | Email | Access |
 |---|---|---|
-| Student | `demo.student@example.edu` (or any `@seecs.edu.pk` account) | Catalogue, requests, FIFO queue, loans, renewals, profile |
+| Student | `demo.student@seecs.edu.pk` (or any `@seecs.edu.pk` account) | Catalogue, requests, FIFO queue, loans, renewals, profile |
 | Admin / Librarian | `staff@example.edu` | Librarian dashboard, book CRUD, request approval/rejection, returns, queues |
 
 #### 5. Tests
