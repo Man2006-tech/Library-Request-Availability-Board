@@ -99,3 +99,17 @@ export function buildOverdueReportCsv(loans = [], calculateFineFn = null, now = 
 
   return buildCsv(headers, rows);
 }
+export const CSV_UTF8_BOM = '\uFEFF';
+
+export function withExcelBom(csvText = '') {
+  const str = String(csvText);
+  return str.startsWith(CSV_UTF8_BOM) ? str : `${CSV_UTF8_BOM}${str}`;
+}
+
+export function filterAuditEntries(entries = [], { action, targetType } = {}) {
+  return entries.filter((entry) => {
+    if (action && action !== 'ALL' && entry.action !== action) return false;
+    if (targetType && targetType !== 'ALL' && entry.targetType !== targetType) return false;
+    return true;
+  });
+}

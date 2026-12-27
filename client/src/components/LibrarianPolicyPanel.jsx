@@ -94,6 +94,7 @@ export default function LibrarianPolicyPanel({
       if (onOverrideRenew) {
         await onOverrideRenew({ loanId: selectedLoanId, reason: overrideReason.trim() });
       }
+      setSelectedLoanId('');
       setOverrideReason('');
       setOverrideMsg('Override renewal recorded.');
     } catch (err) {
@@ -124,7 +125,7 @@ export default function LibrarianPolicyPanel({
             Export Overdue CSV
           </button>
         </div>
-        {exportMsg && <p style={{ margin: '10px 0 0', fontSize: '13px', color: '#fde68a' }}>{exportMsg}</p>}
+        {exportMsg && <p role="status" aria-live="polite" style={{ margin: '10px 0 0', fontSize: '13px', color: '#fde68a' }}>{exportMsg}</p>}
       </div>
 
       <form onSubmit={handleSavePolicy} style={cardStyle}>
@@ -173,7 +174,7 @@ export default function LibrarianPolicyPanel({
         </div>
         <div style={{ marginTop: '14px', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
           <button type="submit" style={primaryBtnStyle}>Save Policy</button>
-          {policyMsg && <span style={{ fontSize: '13px', color: '#334155' }}>{policyMsg}</span>}
+          {policyMsg && <span role="status" aria-live="polite" style={{ fontSize: '13px', color: '#334155' }}>{policyMsg}</span>}
         </div>
       </form>
 
@@ -201,6 +202,7 @@ export default function LibrarianPolicyPanel({
               rows="2"
               value={overrideReason}
               onChange={(e) => setOverrideReason(e.target.value)}
+              maxLength={250}
               placeholder="e.g., Approved exam-week extension"
               style={{ ...inputStyle, marginTop: '4px', resize: 'vertical' }}
             />
@@ -208,7 +210,7 @@ export default function LibrarianPolicyPanel({
         </div>
         <div style={{ marginTop: '14px', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
           <button type="submit" style={primaryBtnStyle}>Apply Override Renew</button>
-          {overrideMsg && <span style={{ fontSize: '13px', color: '#334155' }}>{overrideMsg}</span>}
+          {overrideMsg && <span role="status" aria-live="polite" style={{ fontSize: '13px', color: '#334155' }}>{overrideMsg}</span>}
         </div>
       </form>
     </section>
