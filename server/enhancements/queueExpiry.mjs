@@ -94,3 +94,21 @@ export function planExpiredSweep({
 
   return { expiredRequestIds, promotions };
 }
+export function getRemainingPickupHours(request, now = new Date()) {
+  if (!request || !request.pickupDeadline) {
+    return { hoursLeft: null, isExpired: false };
+  }
+  const ref = new Date(now).getTime();
+  const deadline = new Date(request.pickupDeadline).getTime();
+  if (Number.isNaN(ref) || Number.isNaN(deadline)) {
+    throw new RangeError('Invalid date provided for pickup window check.');
+  }
+  const diffMs = deadline - ref;
+  if (diffMs <= 0) {
+    return { hoursLeft: 0, isExpired: true };
+  }
+  return {
+    hoursLeft: Math.ceil(diffMs / (60 * 60 * 1000)),
+    isExpired: false,
+  };
+}
