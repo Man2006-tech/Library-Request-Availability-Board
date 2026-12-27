@@ -139,7 +139,15 @@ export function canStudentCreateRequest({
   unpaidFineAmount = 0,
   maxAllowedUnpaidFine = 0,
 } = {}) {
-  if (unpaidFineAmount > maxAllowedUnpaidFine) {
+  const fine = Number(unpaidFineAmount);
+  const limit = Number(maxAllowedUnpaidFine);
+  if (!Number.isFinite(fine) || fine < 0) {
+    throw new RangeError('unpaidFineAmount must be a finite number >= 0.');
+  }
+  if (!Number.isFinite(limit) || limit < 0) {
+    throw new RangeError('maxAllowedUnpaidFine must be a finite number >= 0.');
+  }
+  if (fine > limit) {
     return {
       allowed: false,
       status: 403,
@@ -151,4 +159,9 @@ export function canStudentCreateRequest({
     status: 200,
     message: 'Eligible to request.',
   };
+}
+export function formatFineAmount(amount = 0, currency = DEFAULT_LOAN_POLICY.currency) {
+  const numeric = Number(amount);
+  const safe = Number.isFinite(numeric) && numeric > 0 ? numeric : 0;
+  return `${currency} ${safe}`;
 }
