@@ -23,7 +23,18 @@ export default function ManageRequests() {
 
   return (
     <>
-      <PageHeader title="Manage requests" subtitle="Approving a request issues the book for 14 days.">
+      <PageHeader title="Manage requests" subtitle="Approving a request issues the book according to the active loan policy.">
+        {tab === 'pending' && (
+          <button
+            type="button"
+            className="btn btn-secondary"
+            disabled={busy === 'sweep'}
+            onClick={() => run('sweep', () => api.post('/librarian/requests/process-expired'),
+              (d) => `${d.expiredCount} expired, ${d.promotedCount} promoted.`)}
+          >
+            Process expired
+          </button>
+        )}
         {['pending', 'processed'].map((t) => (
           <button key={t} type="button" aria-pressed={tab === t} className={`btn ${tab === t ? 'btn-primary' : 'btn-ghost'}`} onClick={() => setTab(t)}>
             {t === 'pending' ? 'Pending' : 'Processed'}
@@ -37,7 +48,18 @@ export default function ManageRequests() {
               rows={requests.map((r) => [
                 r.id, r.code, <><strong>{r.book.title}</strong><br /><span className="muted small">{r.book.code}</span></>,
                 <StudentLink student={r.student} />, formatDate(r.createdAt),
-                <>{r.pickupDate ? formatDate(r.pickupDate) : 'No date'}{r.note && <div className="muted small">{r.note}</div>}</>,
+                <>
+                  {r.pickupDate ? formatDate(r.pickupDate) : 'No date'}
+                  {r.note && <div className="muted small">{r.note}</div>}
+                  {r.autoFromQueue && r.pickupHoursLeft !== null && (
+                    <div style={{ marginTop: '4px' }}>
+                      <StatusBadge
+                        status={r.pickupExpired ? 'overdue' : 'reserved'}
+                        label={r.pickupExpired ? 'Pickup expired' : `Expires in ${r.pickupHoursLeft}h`}
+                      />
+                    </div>
+                  )}
+                </>,
                 tab === 'pending'
                   ? <div className="actions">
                       <button type="button" className="btn btn-ok btn-sm" disabled={busy === r.id} onClick={() => setApproving(r)}>Approve</button>
